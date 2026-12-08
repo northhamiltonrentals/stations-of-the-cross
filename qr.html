@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print QR codes</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+body{font-family:Georgia,serif;margin:24px;color:#111}
+.ctl{max-width:640px;margin-bottom:24px}
+input{width:100%;padding:10px;font-size:1rem;margin:6px 0}
+button{padding:10px 16px;font-size:1rem;margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{border:2px solid #111;border-radius:12px;padding:20px;text-align:center;break-inside:avoid}
+.card .n{font-size:.9rem;letter-spacing:.2em;text-transform:uppercase}
+.card h2{margin:6px 0 14px;font-weight:normal}
+.card .qr{display:inline-block}
+.card p{margin:12px 0 0;font-size:.95rem}
+@media print{.ctl{display:none}body{margin:0}}
+</style>
+</head>
+<body>
+<div class="ctl">
+  <h1>QR codes for each station</h1>
+  <p>Enter the web address where the app is hosted (for example <code>https://yourchurch.org/stations/</code>), then click Make codes and Print.</p>
+  <input id="base" placeholder="https://yourchurch.org/stations/">
+  <button id="make">Make codes</button><button onclick="window.print()">Print</button>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const grid = document.getElementById('grid');
+const base = document.getElementById('base');
+base.value = localStorage.getItem('base') || (location.protocol.startsWith('http') ? location.href.replace(/qr\.html.*$/, '') : '');
+async function make() {
+  let b = base.value.trim();
+  if (!b) { alert('Enter the web address first.'); return; }
+  if (!b.endsWith('/')) b += '/';
+  localStorage.setItem('base', b);
+  const data = await (await fetch('stations.json')).json();
+  grid.innerHTML = '';
+  data.stations.forEach(s => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<div class="n">Station ${s.id}</div><h2>${s.title}</h2><div class="qr"></div><p>Put on headphones, scan, and press play.</p>`;
+    grid.appendChild(c);
+    new QRCode(c.querySelector('.qr'), { text: b + '?s=' + s.id, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+  });
+  const w = document.createElement('div'); w.className = 'card';
+  w.innerHTML = `<div class="n">Start here</div><h2>${data.title}</h2><div class="qr"></div><p>Scan to open the full journey.</p>`;
+  grid.prepend(w);
+  new QRCode(w.querySelector('.qr'), { text: b, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+}
+document.getElementById('make').onclick = make;
+</script>
+</body>
+</html>

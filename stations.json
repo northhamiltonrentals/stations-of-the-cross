@@ -1,0 +1,15 @@
+{
+  "title": "Stations of the Cross",
+  "subtitle": "An immersive audio journey",
+  "church": "Your Church Name",
+  "stations": [
+    { "id": 1, "title": "The Open Market", "blurb": "Jerusalem stirs. Merchants, crowds, and the city on the eve of Passover.", "audio": "audio/01-open-market.mp3" },
+    { "id": 2, "title": "The Upper Room", "blurb": "A table, a basin, and a last meal together.", "audio": "audio/02-upper-room.mp3" },
+    { "id": 3, "title": "The Garden", "blurb": "A night of prayer among the olive trees.", "audio": "audio/03-garden.mp3" },
+    { "id": 4, "title": "The Trial", "blurb": "Accusations, silence, and a crowd that turns.", "audio": "audio/04-trial.mp3" },
+    { "id": 5, "title": "The Road to Calvary", "blurb": "The long walk with the cross.", "audio": "audio/05-road-to-calvary.mp3" },
+    { "id": 6, "title": "The Crucifixion", "blurb": "It is finished.", "audio": "audio/06-crucifixion.mp3" },
+    { "id": 7, "title": "The Tomb", "blurb": "A stone rolled into place. Waiting in the dark.", "audio": "audio/07-tomb.mp3" },
+    { "id": 8, "title": "He Is Risen", "blurb": "Morning breaks. The tomb is empty.", "audio": "audio/08-resurrection.mp3" }
+  ]
+}
